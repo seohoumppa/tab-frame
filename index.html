@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>탭 액자</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="photos"><div class="slide"></div><div class="slide"></div></div>
+<div id="shade"></div>
+
+<main id="board">
+  <section id="clockBox">
+    <div id="time"><span id="hm">00:00</span><span id="ampm"></span></div>
+    <div id="date"></div>
+  </section>
+  <section id="agenda" aria-label="일정">
+    <h2>다가오는 일정</h2>
+    <ul id="upcoming"></ul>
+  </section>
+</main>
+
+<p id="hint">오른쪽 위 <b>설정</b>에서 사진과 일정을 넣어주세요</p>
+<div id="night"></div>
+
+<nav id="bar">
+  <button id="fullBtn" type="button">전체화면</button>
+  <button id="openBtn" type="button">설정</button>
+</nav>
+
+<div id="panel" hidden>
+  <div class="sheet">
+    <header><h1>설정</h1><button id="closeBtn" type="button">닫기</button></header>
+
+    <h3>사진</h3>
+    <label class="button">사진 추가<input id="files" type="file" accept="image/*" multiple hidden></label>
+    <button id="clearBtn" type="button">사진 모두 빼기</button>
+    <p id="photoInfo" role="status"></p>
+    <label>사진 넘김
+      <select id="interval">
+        <option value="10">10초</option><option value="30">30초</option>
+        <option value="60">1분</option><option value="300">5분</option>
+      </select>
+    </label>
+    <label>사진 맞춤
+      <select id="fit"><option value="cover">화면 채우기</option><option value="contain">전체 보이기</option></select>
+    </label>
+
+    <h3>일정</h3>
+    <form id="eventForm">
+      <input id="evTitle" required maxlength="40" placeholder="할 일 (예: 병원 예약)">
+      <input id="evDate" type="date" required aria-label="날짜">
+      <input id="evTime" type="time" aria-label="시간 (선택)">
+      <select id="evRepeat" aria-label="반복">
+        <option value="none">반복 없음</option><option value="weekly">매주</option><option value="yearly">매년</option>
+      </select>
+      <button type="submit">일정 추가</button>
+    </form>
+    <ul id="allEvents"></ul>
+
+    <h3>화면</h3>
+    <label><input id="h24" type="checkbox"> 24시간 표시</label>
+    <label><input id="dim" type="checkbox"> 밤 10시~아침 7시 어둡게</label>
+    <button id="lockBtn" type="button">지금 잠그기</button>
+    <p class="note">화면이 저절로 꺼지면 탭의 개발자 옵션에서 <b>화면 켜짐 유지</b>(충전 중)를 켜세요.</p>
+    <p class="note">사진과 일정은 이 탭의 브라우저에만 저장되고 인터넷으로 보내지 않아요. 브라우저 데이터를 지우면 함께 사라져요.</p>
+  </div>
+</div>
+<form id="lock" autocomplete="off">
+  <label for="pin">비밀번호 4자리</label>
+  <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" required>
+  <button type="submit">열기</button>
+  <p id="pinError" role="alert"></p>
+</form>
+<script src="app.js"></script>
+</body>
+</html>
